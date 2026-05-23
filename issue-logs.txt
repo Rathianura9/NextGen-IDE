@@ -1,0 +1,138 @@
+1. 23-05-2026: 
+     when running this code in my online code editor;
+
+                    class BankAccount:
+               def __init__(self, account_number, account_name, balance=0):
+               self.account_number = account_number
+               self.account_name = account_name
+               self.balance = balance
+
+               def deposit(self, amount):
+               if amount > 0:
+                    self.balance += amount
+                    print(f'deposited {amount} to account {self.account_number}. new balance: {self.balance}')
+               else:
+                    print('invalid deposit amount')
+
+               def withdraw(self, amount):
+               if amount > 0 and amount <= self.balance:
+                    self.balance -= amount
+                    print(f'withdrew {amount} from account {self.account_number}. new balance: {self.balance}')
+               else:
+                    print('invalid withdrawal amount')
+
+               def check_balance(self):
+               return self.balance
+
+               class Bank:
+               def __init__(self):
+               self.accounts = {}
+
+               def create_account(self, account_number, account_name, balance=0):
+               if account_number in self.accounts:
+                    print('account number already exists')
+               else:
+                    self.accounts[account_number] = BankAccount(account_number, account_name, balance)
+                    print(f'account {account_number} created')
+
+               def delete_account(self, account_number):
+               if account_number in self.accounts:
+                    del self.accounts[account_number]
+                    print(f'account {account_number} deleted')
+               else:
+                    print('account number does not exist')
+
+               def get_account(self, account_number):
+               if account_number in self.accounts:
+                    return self.accounts[account_number]
+               else:
+                    print('account number does not exist')
+
+               def transfer(self, from_account_number, to_account_number, amount):
+               if from_account_number in self.accounts and to_account_number in self.accounts:
+                    from_account = self.accounts[from_account_number]
+                    to_account = self.accounts[to_account_number]
+                    if amount > 0 and amount <= from_account.balance:
+                    from_account.balance -= amount
+                    to_account.balance += amount
+                    print(f'transferred {amount} from account {from_account_number} to account {to_account_number}')
+                    else:
+                    print('invalid transfer amount')
+               else:
+                    print('one or both account numbers do not exist')
+
+               def main():
+               bank = Bank()
+
+               while True:
+               print('1. create account')
+               print('2. delete account')
+               print('3. deposit')
+               print('4. withdraw')
+               print('5. check balance')
+               print('6. transfer')
+               print('7. exit')
+
+               choice = input('enter choice: ')
+
+               if choice == '1':
+                    account_number = input('enter account number: ')
+                    account_name = input('enter account name: ')
+                    balance = float(input('enter initial balance: '))
+                    bank.create_account(account_number, account_name, balance)
+               elif choice == '2':
+                    account_number = input('enter account number: ')
+                    bank.delete_account(account_number)
+               elif choice == '3':
+                    account_number = input('enter account number: ')
+                    amount = float(input('enter deposit amount: '))
+                    account = bank.get_account(account_number)
+                    if account:
+                    account.deposit(amount)
+               elif choice == '4':
+                    account_number = input('enter account number: ')
+                    amount = float(input('enter withdrawal amount: '))
+                    account = bank.get_account(account_number)
+                    if account:
+                    account.withdraw(amount)
+               elif choice == '5':
+                    account_number = input('enter account number: ')
+                    account = bank.get_account(account_number)
+                    if account:
+                    print(f'balance: {account.check_balance()}')
+               elif choice == '6':
+                    from_account_number = input('enter from account number: ')
+                    to_account_number = input('enter to account number: ')
+                    amount = float(input('enter transfer amount: '))
+                    bank.transfer(from_account_number, to_account_number, amount)
+               elif choice == '7':
+                    break
+               else:
+                    print('invalid choice')
+
+               if __name__ == '__main__':
+               main()
+
+     the following issue arises;
+
+     Once i run this code, it just keeps on asking me to enter my choice but does not show any output, 
+     also the input window does not close.
+     NextGen AI
+     The issue seems to be with the way you're running the code. The code itself is correct and should run fine. 
+     The problem might be that the console or terminal where you're running the code is not displaying the output properly, 
+     or it's being run in an environment that doesn't support console input, 
+     such as some online compilers or text editors without a built-in terminal. 
+     Try running the code in a local environment, such as a command prompt or terminal on your computer, 
+     to see if the issue persists. If you're using an online compiler, 
+     try copying the code into a local environment or a different compiler to see if the issue is specific to that environment. 
+     Also, make sure you're running the code in an environment that supports console input and output. 
+     If you're still having trouble, try adding some print statements at the beginning of the main function to see if the code is running at all.
+     
+     what should i do to run this on online editor?
+     NextGen AI
+     To run this code on an online editor, you can copy and paste it into the editor, then click the run button. 
+     Make sure the online editor supports Python and has the necessary dependencies installed. 
+     Some popular online editors that support Python include Repl.it, IDEONE, and Codepad. 
+     If you encounter any issues, check the editor's documentation for specific instructions on how to run Python code.
+
+2. 
